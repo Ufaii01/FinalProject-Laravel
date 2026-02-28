@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Employee Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body style="margin:0; height:100vh; display:flex; justify-content:center; align-items:center; background:url('assets/unduhan.gif') center/cover no-repeat; font-family:'Press Start 2P', cursive;">
 
@@ -14,7 +15,18 @@
     text-align: center;
     width: 600px;
     height: 350px;">
-        <div style="display:flex; justify-content:center; gap:-50px; transform: translateY(-50px);; top: -20px;">
+
+        <h1 style="
+            font-size: 50px;
+            color: white;
+            text-shadow: 3px 3px 0px black;
+            margin-top: 40px;
+            stroke: 20px black;
+        ">
+            EMPLOYEE MANAGEMENT
+        </h1>
+
+        <div style="display:flex; justify-content:center; gap:-50px; transform: translateY(-220px);; top: -20px;">
             <a href="{{ route('employee.create') }}" style="
                 background: url('{{ asset('assets/btn_new.png') }}') no-repeat center/contain;
                 width: 500px;
@@ -44,3 +56,4 @@
         </div>
     </div>
 </body>
+</html>
