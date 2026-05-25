@@ -16,13 +16,9 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
-        $request->validate([
+        $request->validate([ 
             'nama_lengkap' => ['required', 'string', 'min:3', 'max:40'],
-            'email'        => [
-                'required',
-                'string',
-                'email',
-                'unique:users',
+            'email' => ['required', 'string', 'email', 'unique:users',
                 function ($attribute, $value, $fail) {
                     if (!str_ends_with($value, '@gmail.com')) {
                         $fail('Email harus menggunakan @gmail.com.');
@@ -30,9 +26,7 @@ class AuthController extends Controller
                 },
             ],
             'password'     => ['required', 'string', 'min:6', 'max:12', 'confirmed'],
-            'no_hp'        => [
-                'required',
-                'string',
+            'no_hp'        => ['required',m 'string',
                 function ($attribute, $value, $fail) {
                     if (!str_starts_with($value, '08')) {
                         $fail('Nomor handphone harus diawali dengan 08.');
@@ -62,7 +56,6 @@ class AuthController extends Controller
 
         return redirect()->route('login')->with('success', 'Registrasi berhasil! Silakan login.');
     }
-
 
     public function showLogin()
     {
